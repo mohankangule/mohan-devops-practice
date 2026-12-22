@@ -1,0 +1,20 @@
+services:
+  web:
+    image: nginx:stable
+    ports:
+      - "127.0.0.1:8084:80"
+    networks:
+      - devops-networks
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    networks:
+      - devops-networks
+
+networks:
+  devops-networks:
+    driver: bridge
+volumes:
+  redis-data:
