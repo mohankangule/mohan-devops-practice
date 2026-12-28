@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Preparation') {
             steps {
-                echo "Starting Mohan Devops Pipeline'
+                echo 'Starting Mohan DevOps Pipeline'
                 sh 'whoami'
                 sh 'hostname'
             }
